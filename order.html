@@ -33,8 +33,11 @@
     .user-chip-name { font-size: 14px; font-weight: 600; color: #1a1a18; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .user-dropdown { display: none; position: absolute; top: 42px; right: 0; background: #fff; border: 1px solid #e8e7e2; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); min-width: 160px; z-index: 200; overflow: hidden; }
     .user-dropdown.open { display: block; }
-    .user-dropdown button { width: 100%; text-align: left; background: none; border: none; padding: 12px 16px; font-size: 14px; color: #E24B4A; cursor: pointer; font-family: inherit; font-weight: 500; }
-    .user-dropdown button:hover { background: #FCEAEA; }
+    .user-dropdown button { width: 100%; text-align: left; background: none; border: none; padding: 12px 16px; font-size: 14px; color: #1a1a18; cursor: pointer; font-family: inherit; font-weight: 500; }
+    .user-dropdown button:hover { background: #f3f2ee; }
+    .user-dropdown button.danger { color: #E24B4A; }
+    .user-dropdown button.danger:hover { background: #FCEAEA; }
+    .user-dropdown hr { border: none; border-top: 1px solid #e8e7e2; margin: 4px 0; }
 
     /* MOBILE CTA */
     .mobile-auth-row { display: flex; gap: 10px; align-items: center; padding: 10px 20px; background: #eafbf1; border-bottom: 1px solid #e8e7e2; }
@@ -147,6 +150,9 @@
         <span class="user-chip-name" id="user-chip-name"></span>
         <div class="user-dropdown" id="user-dropdown">
           <button onclick="doLogout(event)">Log Out</button>
+          <button onclick="openShippingModal(event)">Shipping Information</button>
+          <hr>
+          <button class="danger" onclick="confirmDeleteAccount(event)">Delete Account</button>
         </div>
       </div>
     </div>
@@ -245,6 +251,33 @@
       </form>
       <a href="#" id="auth-forgot-link" class="auth-forgot" onclick="sendResetEmail(event)">Forgot password?</a>
       <p id="auth-error" class="auth-error"></p>
+    </div>
+  </div>
+
+  <!-- SHIPPING MODAL -->
+  <div class="modal-overlay" id="shipping-modal-overlay" onclick="closeShippingModalOutside(event)">
+    <div class="modal-box" style="text-align:left; max-width:440px;">
+      <button class="modal-close" onclick="closeShippingModal()">&times;</button>
+      <h3 style="margin-bottom:18px;">Shipping Information</h3>
+      <form onsubmit="saveShippingInfo(event)">
+        <div class="modal-form">
+          <input id="ship-name" class="modal-input" type="text" placeholder="Full name" required />
+          <input id="ship-address1" class="modal-input" type="text" placeholder="Address line 1" required />
+          <input id="ship-address2" class="modal-input" type="text" placeholder="Address line 2 (optional)" />
+          <div style="display:flex; gap:10px;">
+            <input id="ship-city" class="modal-input" type="text" placeholder="City" required style="flex:1;" />
+            <input id="ship-state" class="modal-input" type="text" placeholder="State" style="width:100px;" />
+          </div>
+          <div style="display:flex; gap:10px;">
+            <input id="ship-zip" class="modal-input" type="text" placeholder="ZIP / Postal code" required style="flex:1;" />
+            <input id="ship-country" class="modal-input" type="text" placeholder="Country" required style="flex:1;" />
+          </div>
+          <input id="ship-phone" class="modal-input" type="tel" placeholder="Phone (optional)" />
+          <button id="shipping-save-btn" class="modal-btn" type="submit">Save Shipping Info</button>
+        </div>
+      </form>
+      <p id="shipping-error" class="auth-error"></p>
+      <p id="shipping-success" style="display:none; font-size:13px; color:#0F6E56; font-weight:600; text-align:center; margin-top:12px;">&#10003; Saved.</p>
     </div>
   </div>
 
@@ -355,6 +388,90 @@
         'auth/popup-closed-by-user': 'Google sign-in was closed before completing.'
       };
       return map[err.code] || 'Something went wrong. Please try again.';
+    }
+
+    function openShippingModal(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('shipping-error').style.display = 'none';
+      document.getElementById('shipping-success').style.display = 'none';
+      document.getElementById('shipping-modal-overlay').classList.add('open');
+      if (auth.currentUser) {
+        db.collection('users').doc(auth.currentUser.uid).get().then(doc => {
+          const s = (doc.exists && doc.data().shipping) || {};
+          document.getElementById('ship-name').value = s.name || '';
+          document.getElementById('ship-address1').value = s.address1 || '';
+          document.getElementById('ship-address2').value = s.address2 || '';
+          document.getElementById('ship-city').value = s.city || '';
+          document.getElementById('ship-state').value = s.state || '';
+          document.getElementById('ship-zip').value = s.zip || '';
+          document.getElementById('ship-country').value = s.country || '';
+          document.getElementById('ship-phone').value = s.phone || '';
+        }).catch(err => console.warn('Could not load shipping info', err));
+      }
+    }
+    function closeShippingModal() { document.getElementById('shipping-modal-overlay').classList.remove('open'); }
+    function closeShippingModalOutside(e) { if (e.target === document.getElementById('shipping-modal-overlay')) closeShippingModal(); }
+
+    async function saveShippingInfo(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('shipping-error');
+      const successEl = document.getElementById('shipping-success');
+      errEl.style.display = 'none';
+      successEl.style.display = 'none';
+      if (!auth.currentUser) { errEl.textContent = 'Please log in first.'; errEl.style.display = 'block'; return; }
+      const shipping = {
+        name: document.getElementById('ship-name').value.trim(),
+        address1: document.getElementById('ship-address1').value.trim(),
+        address2: document.getElementById('ship-address2').value.trim(),
+        city: document.getElementById('ship-city').value.trim(),
+        state: document.getElementById('ship-state').value.trim(),
+        zip: document.getElementById('ship-zip').value.trim(),
+        country: document.getElementById('ship-country').value.trim(),
+        phone: document.getElementById('ship-phone').value.trim()
+      };
+      const btn = document.getElementById('shipping-save-btn');
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.textContent = 'Saving...';
+      try {
+        await db.collection('users').doc(auth.currentUser.uid).set({ shipping }, { merge: true });
+        successEl.style.display = 'block';
+        setTimeout(closeShippingModal, 1200);
+      } catch (err) {
+        errEl.textContent = 'Could not save. Please try again.';
+        errEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    function confirmDeleteAccount(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (window.confirm('Are you sure you want to delete your account? This cannot be undone.')) {
+        deleteAccountNow();
+      }
+    }
+
+    async function deleteAccountNow() {
+      const user = auth.currentUser;
+      if (!user) return;
+      const uid = user.uid;
+      try {
+        try { await db.collection('users').doc(uid).delete(); } catch (err) { console.warn('Could not delete user doc', err); }
+        try { await db.collection('carts').doc(uid).delete(); } catch (err) { console.warn('Could not delete cart doc', err); }
+        await user.delete();
+        alert('Your account has been deleted.');
+      } catch (err) {
+        if (err.code === 'auth/requires-recent-login') {
+          alert('For security, please log out and log back in, then try deleting your account again.');
+        } else {
+          alert('Could not delete your account. Please try again.');
+          console.error(err);
+        }
+      }
     }
 
     function toggleUserDropdown(e) {
