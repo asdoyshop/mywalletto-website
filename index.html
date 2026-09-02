@@ -25,6 +25,10 @@
     /* AUTH */
     .nav-auth-btn { background: #fff !important; color: #1a1a18 !important; padding: 8px 16px; border-radius: 8px; font-weight: 600 !important; border: 1.5px solid #d3d1c7 !important; cursor: pointer; font-size: 14px; font-family: inherit; }
     .nav-auth-btn:hover { border-color: #1a1a18 !important; }
+
+    .cart-icon-link { position: relative; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 8px; text-decoration: none; }
+    .cart-icon-link:hover { background: #fff; }
+    .cart-badge { position: absolute; top: -2px; right: -2px; background: #E0468C; color: #fff; font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0 3px; }
     .user-chip { display: none; align-items: center; gap: 8px; position: relative; cursor: pointer; }
     .user-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; overflow: hidden; }
     .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -81,6 +85,8 @@
     .order-pill:hover { filter: brightness(0.96); }
     .order-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: #E0468C; box-shadow: 0 0 0 3px rgba(224,70,140,0.22); }
     .order-pill-wrap { display: flex; justify-content: center; }
+    .order-pill.ready { background: #D9F5E5; border-color: #23C56E; color: #0F6E56; }
+    .order-pill.ready .order-pill-dot { background: #23C56E; box-shadow: 0 0 0 3px rgba(35,197,110,0.22); }
 
     /* DIVIDER */
     .divider { border: none; border-top: 1px solid #e8e7e2; margin: 0 48px; }
@@ -190,8 +196,12 @@
       <a href="about.html">About</a>
       <a href="#contact">Contact</a>
       <a href="privacy.html">Privacy</a>
-      <a href="#" class="nav-cta-outline" onclick="openOrderModal(event)">Order</a>
+      <a href="#" class="nav-cta-outline" onclick="handleOrderClick(event)">Order</a>
       <a href="#" class="nav-cta" onclick="openModal(event)">Join Waitlist</a>
+      <a href="order.html" class="cart-icon-link" aria-label="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H21L19 15H8L6 6ZM6 6L5 3H2" stroke="#1a1a18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.4" fill="#1a1a18"/><circle cx="18" cy="19" r="1.4" fill="#1a1a18"/></svg>
+        <span id="cart-badge" class="cart-badge" style="display:none;">0</span>
+      </a>
       <button id="nav-auth-btn" class="nav-auth-btn" onclick="openAuthModal(event)">Log In</button>
       <div id="user-chip" class="user-chip" onclick="toggleUserDropdown(event)">
         <div class="user-avatar" id="user-avatar">A</div>
@@ -205,11 +215,15 @@
 
   <!-- MOBILE CTA -->
   <div class="mobile-cta">
-    <a href="#" class="outline" onclick="openOrderModal(event)">Order</a>
+    <a href="#" class="outline" onclick="handleOrderClick(event)">Order</a>
     <a href="#" onclick="openModal(event)">Join the Waitlist</a>
   </div>
-  <div style="display:flex; justify-content:center; padding:10px 20px; background:#eafbf1; border-bottom:1px solid #e8e7e2;" class="mobile-auth-row">
-    <button id="nav-auth-btn-mobile" class="nav-auth-btn" style="width:100%;" onclick="openAuthModal(event)">Log In</button>
+  <div style="display:flex; justify-content:center; align-items:center; gap:10px; padding:10px 20px; background:#eafbf1; border-bottom:1px solid #e8e7e2;" class="mobile-auth-row">
+    <a href="order.html" class="cart-icon-link" aria-label="Cart" style="background:#fff; border:1.5px solid #d3d1c7;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H21L19 15H8L6 6ZM6 6L5 3H2" stroke="#1a1a18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.4" fill="#1a1a18"/><circle cx="18" cy="19" r="1.4" fill="#1a1a18"/></svg>
+      <span id="cart-badge-mobile" class="cart-badge" style="display:none;">0</span>
+    </a>
+    <button id="nav-auth-btn-mobile" class="nav-auth-btn" style="flex:1;" onclick="openAuthModal(event)">Log In</button>
     <div id="user-chip-mobile" class="user-chip" style="display:none; width:100%; justify-content:center;" onclick="toggleUserDropdown(event, true)">
       <div class="user-avatar" id="user-avatar-mobile">A</div>
       <span class="user-chip-name" id="user-chip-name-mobile"></span>
@@ -228,7 +242,7 @@
     </div>
 
     <div class="order-pill-wrap">
-      <span class="order-pill" onclick="openOrderModal(event)"><span class="order-pill-dot"></span>Will be available to order soon</span>
+      <span class="order-pill" id="order-pill" onclick="handleOrderClick(event)"><span class="order-pill-dot"></span><span id="order-pill-text">Will be available to order soon</span></span>
     </div>
 
     <h1 id="hero-h1" class="fade-hidden">The wallet you<br>didn't know you<br><em>needed.</em></h1>
@@ -476,13 +490,90 @@
         chip.style.display = 'flex';
         loginBtnMobile.style.display = 'none';
         chipMobile.style.display = 'flex';
+        refreshCartBadge();
       } else {
         loginBtn.style.display = 'inline-block';
         chip.style.display = 'none';
         loginBtnMobile.style.display = 'block';
         chipMobile.style.display = 'none';
+        refreshCartBadge();
       }
     });
+
+    async function refreshCartBadge() {
+      let qty = 0;
+      if (auth.currentUser) {
+        try {
+          const doc = await db.collection('carts').doc(auth.currentUser.uid).get();
+          if (doc.exists) qty = doc.data().qty || 0;
+        } catch (e) { console.warn('Could not load cart', e); }
+      }
+      [document.getElementById('cart-badge'), document.getElementById('cart-badge-mobile')].forEach(el => {
+        if (!el) return;
+        if (qty > 0) { el.textContent = qty; el.style.display = 'flex'; }
+        else { el.style.display = 'none'; }
+      });
+    }
+
+    // ---- PRODUCT / ORDER AVAILABILITY ----
+    let productConfig = { available: false, price_cents: null, currency: 'usd', stripe_price_id: null };
+
+    async function loadProductConfig() {
+      try {
+        const snap = await db.collection('config').doc('product').get();
+        if (snap.exists) {
+          productConfig = Object.assign(productConfig, snap.data());
+        }
+      } catch (err) {
+        console.warn('Could not load product config, defaulting to "coming soon".', err);
+      }
+      applyProductConfigToUI();
+    }
+
+    function applyProductConfigToUI() {
+      const isReady = !!(productConfig.available && productConfig.price_cents);
+      const pill = document.getElementById('order-pill');
+      const pillText = document.getElementById('order-pill-text');
+      if (isReady) {
+        pill.classList.add('ready');
+        const priceStr = '$' + (productConfig.price_cents / 100).toFixed(2);
+        pillText.textContent = 'Order now — ' + priceStr;
+      } else {
+        pill.classList.remove('ready');
+        pillText.textContent = 'Will be available to order soon';
+      }
+    }
+
+    function handleOrderClick(e) {
+      e.preventDefault();
+      window.location.href = 'order.html';
+    }
+
+    async function startCheckout() {
+      if (!auth.currentUser) {
+        openAuthModal({ preventDefault(){} });
+        return;
+      }
+      try {
+        const idToken = await auth.currentUser.getIdToken();
+        const res = await fetch('https://wallet-server-a30b.onrender.com/api/checkout/create-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken },
+          body: JSON.stringify({})
+        });
+        const data = await res.json();
+        if (data && data.url) {
+          window.location.href = data.url;
+        } else {
+          alert('Checkout is not available yet. Please try again shortly.');
+        }
+      } catch (err) {
+        console.error('Checkout error', err);
+        alert('Checkout is not available yet. Please try again shortly.');
+      }
+    }
+
+    loadProductConfig();
   </script>
 
   <script>
