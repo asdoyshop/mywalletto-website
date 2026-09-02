@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — MyWalletto</title>
+  <meta name="description" content="Learn about MyWalletto, a Palo Alto-based technology company building the next generation of personal finance tools." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #eaf3fb; color: #1a1a18; min-height: 100vh; }
+
+    /* NAV */
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: #fff; border-bottom: 1px solid #e8e7e2; position: sticky; top: 0; z-index: 100; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+    .logo-text { font-size: 18px; font-weight: 600; color: #1a1a18; letter-spacing: -0.3px; }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { font-size: 14px; color: #5f5e5a; text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: #1a1a18; }
+    .nav-links a.active { color: #1a1a18; font-weight: 600; }
+    .nav-cta { background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%) !important; color: #fff !important; padding: 8px 18px; border-radius: 8px; font-weight: 600 !important; filter: brightness(1); transition: filter 0.15s; }
+    .nav-cta:hover { filter: brightness(0.92); }
+
+    /* MOBILE NAV */
+    .mobile-cta { display: none; padding: 16px 20px; background: #fff; border-bottom: 1px solid #e8e7e2; }
+    .mobile-cta a { display: block; text-align: center; background: #0a8a5c; color: #fff; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+
+    /* HERO */
+    .page-hero { background: #fff; padding: 72px 48px 56px; border-bottom: 1px solid #e8e7e2; }
+    .page-hero-inner { max-width: 640px; }
+    .section-label { font-size: 11px; font-weight: 600; color: #0F6E56; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 14px; }
+    .page-hero h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 600; color: #1a1a18; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 18px; }
+    .page-hero p { font-size: 17px; color: #5f5e5a; line-height: 1.7; max-width: 520px; }
+
+    /* MISSION */
+    .mission { background: #fff; padding: 72px 48px; border-bottom: 1px solid #e8e7e2; }
+    .mission-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .mission h2 { font-size: 28px; font-weight: 600; color: #1a1a18; letter-spacing: -0.5px; margin-bottom: 20px; line-height: 1.25; }
+    .mission p { font-size: 16px; color: #5f5e5a; line-height: 1.75; margin-bottom: 16px; }
+
+    /* VALUES */
+    .values { background: #eaf3fb; padding: 72px 48px; border-bottom: 1px solid #e8e7e2; }
+    .values-inner { max-width: 900px; margin: 0 auto; }
+    .values h2 { font-size: 28px; font-weight: 600; color: #1a1a18; letter-spacing: -0.5px; margin-bottom: 40px; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .value-card { background: #fff; border: 1px solid #e8e7e2; border-radius: 12px; padding: 28px 24px; }
+    .value-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+    .value-title { font-size: 16px; font-weight: 600; color: #1a1a18; margin-bottom: 10px; }
+    .value-body { font-size: 14px; color: #5f5e5a; line-height: 1.65; }
+
+    /* COMPANY INFO */
+    .company { background: #fff; padding: 72px 48px; border-bottom: 1px solid #e8e7e2; }
+    .company-inner { max-width: 900px; margin: 0 auto; }
+    .company h2 { font-size: 28px; font-weight: 600; color: #1a1a18; letter-spacing: -0.5px; margin-bottom: 32px; }
+    .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .info-card { background: #eaf3fb; border: 1px solid #e8e7e2; border-radius: 12px; padding: 24px; }
+    .info-label { font-size: 11px; font-weight: 600; color: #888780; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 8px; }
+    .info-value { font-size: 16px; color: #1a1a18; font-weight: 500; line-height: 1.5; }
+    .info-value a { color: #0a8a5c; text-decoration: none; }
+    .info-value a:hover { text-decoration: underline; }
+
+    /* CTA */
+    .cta-section { background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%); padding: 72px 48px; text-align: center; }
+    .cta-section h2 { font-size: 30px; font-weight: 600; color: #fff; letter-spacing: -0.5px; margin-bottom: 14px; }
+    .cta-section p { font-size: 16px; color: rgba(255,255,255,0.8); margin-bottom: 32px; }
+    .cta-btn { display: inline-block; background: #fff; color: #1E90E0; padding: 14px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; transition: opacity 0.15s; }
+    .cta-btn:hover { opacity: 0.9; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid #e8e7e2; background: #fff; padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-copy { font-size: 12px; color: #888780; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12px; color: #888780; text-decoration: none; }
+    .footer-links a:hover { color: #1a1a18; }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .mobile-cta { display: block; }
+      .page-hero { padding: 48px 20px 40px; }
+      .mission { padding: 48px 20px; }
+      .mission-inner { grid-template-columns: 1fr; gap: 32px; }
+      .values { padding: 48px 20px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .company { padding: 48px 20px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .cta-section { padding: 48px 20px; }
+      footer { padding: 18px 20px; flex-direction: column; text-align: center; }
+    }
+
+    /* MODAL */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999; align-items: center; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 16px; padding: 36px 32px; max-width: 420px; width: 90%; text-align: center; position: relative; }
+    .modal-box h3 { font-size: 22px; font-weight: 600; color: #1a1a18; margin-bottom: 8px; letter-spacing: -0.3px; }
+    .modal-box p { font-size: 14px; color: #5f5e5a; margin-bottom: 24px; line-height: 1.6; }
+    .modal-form { display: flex; flex-direction: column; gap: 10px; }
+    .modal-input { height: 46px; border: 1px solid #d3d1c7; border-radius: 8px; padding: 0 16px; font-size: 15px; color: #1a1a18; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+    .modal-input:focus { border-color: #0a8a5c; box-shadow: 0 0 0 3px rgba(10,138,92,0.12); }
+    .modal-btn { height: 46px; background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; filter: brightness(1); transition: filter 0.15s; }
+    .modal-btn:hover { filter: brightness(0.92); }
+    .modal-close { position: absolute; top: 14px; right: 18px; font-size: 22px; color: #888780; cursor: pointer; background: none; border: none; line-height: 1; }
+    .modal-success { display: none; padding: 16px; background: #E1F5EE; border-radius: 8px; color: #0F6E56; font-weight: 600; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="index.html">
+      <img src="logo.png" alt="MyWalletto" />
+      <span class="logo-text">MyWalletto</span>
+    </a>
+    <div class="nav-links">
+      <a href="about.html" class="active">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="#" class="nav-cta" onclick="openModal(event)">Join Waitlist</a>
+    </div>
+  </nav>
+
+  <!-- MOBILE CTA -->
+  <div class="mobile-cta">
+    <a href="#" onclick="openModal(event)">Join the Waitlist</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="section-label">About Us</div>
+      <h1>We're rethinking how people manage their money</h1>
+      <p>MyWalletto is a Palo Alto-based technology company on a mission to make personal finance simpler, safer, and more powerful for everyone.</p>
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <section class="mission">
+    <div class="mission-inner">
+      <div>
+        <h2>Our mission</h2>
+        <p>We believe that managing your money should be simple, secure, and stress-free. Too many people struggle with fragmented financial tools that are complicated, insecure, or simply outdated.</p>
+        <p>MyWalletto was founded to solve that problem. We're combining the security of hardware with the convenience of a modern mobile app — giving people a single, trusted place to manage their financial life.</p>
+      </div>
+      <div>
+        <h2>Our approach</h2>
+        <p>We're building from the ground up with security as the foundation, not an afterthought. Every decision we make is guided by one question: does this make our users' financial lives better and safer?</p>
+        <p>We don't cut corners. We take our time to get it right. And we believe the best financial tools are the ones you don't have to think about — they just work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <div class="values-inner">
+      <h2>What we stand for</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <span class="value-icon">&#128274;</span>
+          <div class="value-title">Security without compromise</div>
+          <div class="value-body">Hardware-level protection built into every layer. Your financial data deserves the highest standard of security available.</div>
+        </div>
+        <div class="value-card">
+          <span class="value-icon">&#9728;</span>
+          <div class="value-title">Simplicity first</div>
+          <div class="value-body">Powerful features should not mean complicated interfaces. We design for real people, not just tech experts.</div>
+        </div>
+        <div class="value-card">
+          <span class="value-icon">&#128065;</span>
+          <div class="value-title">Privacy by design</div>
+          <div class="value-body">Your data is yours. We never sell or share your personal or financial information with third parties.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPANY INFO -->
+  <section class="company">
+    <div class="company-inner">
+      <h2>Company information</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-label">Company name</div>
+          <div class="info-value">MyWalletto, Inc.</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">Location</div>
+          <div class="info-value">Palo Alto, California<br>United States</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">Industry</div>
+          <div class="info-value">Financial Technology (Fintech)</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">Contact</div>
+          <div class="info-value"><a href="mailto:support@mywalletto.com">support@mywalletto.com</a></div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">Website</div>
+          <div class="info-value"><a href="https://mywalletto.com">mywalletto.com</a></div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">Status</div>
+          <div class="info-value">In development — launching soon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Be the first to experience it</h2>
+    <p>Join hundreds of people already waiting for MyWalletto to launch.</p>
+    <a href="#" class="cta-btn" onclick="openModal(event)">Join the Waitlist</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-copy">&#169; 2026 MyWalletto, Inc. &middot; Palo Alto, CA</span>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:support@mywalletto.com">Contact</a>
+    </div>
+  </footer>
+
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3>Join the Waitlist</h3>
+      <p>Be the first to experience MyWalletto when we launch. No spam, ever.</p>
+      <div id="modal-form-wrap">
+        <div class="modal-form">
+          <input id="modal-email" class="modal-input" type="email" placeholder="your@email.com" />
+          <button class="modal-btn" onclick="submitModal()">Notify me</button>
+        </div>
+        <p style="font-size:12px;color:#0F6E56;margin-top:10px;">&#128293; 345 people already joined</p>
+      </div>
+      <div id="modal-success" class="modal-success">&#10003; You're on the list! We'll be in touch.</div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(e) { e.preventDefault(); document.getElementById('modal-overlay').classList.add('open'); document.getElementById('modal-email').focus(); }
+    function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+    function closeModalOutside(e) { if (e.target === document.getElementById('modal-overlay')) closeModal(); }
+    async function submitModal() {
+      const email = document.getElementById('modal-email');
+      const btn = document.querySelector('.modal-btn');
+      const wrap = document.getElementById('modal-form-wrap');
+      const success = document.getElementById('modal-success');
+      if (!email.value || !email.value.includes('@')) { email.style.borderColor='#E24B4A'; email.focus(); return; }
+      btn.textContent = 'Sending...'; btn.disabled = true;
+      try {
+        const res = await fetch('https://formspree.io/f/maqkbrlv', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ email: email.value })
+        });
+        if (res.ok) { wrap.style.display='none'; success.style.display='block'; }
+        else { btn.textContent='Try again'; btn.disabled=false; }
+      } catch { btn.textContent='Try again'; btn.disabled=false; }
+    }
+  </script>
+</body>
+</html>
