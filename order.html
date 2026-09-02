@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order — MyWalletto</title>
+  <meta name="description" content="Order the new MyWalletto product. Launching soon." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #eafbf1; color: #1a1a18; min-height: 100vh; }
+
+    /* NAV */
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: #eafbf1; border-bottom: 1px solid #e8e7e2; position: sticky; top: 0; z-index: 100; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+    .logo-text { font-size: 18px; font-weight: 600; color: #1a1a18; letter-spacing: -0.3px; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { font-size: 14px; color: #5f5e5a; text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: #1a1a18; }
+    .nav-links a.active { color: #1a1a18; font-weight: 600; }
+    .nav-cta { background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%) !important; color: #fff !important; padding: 8px 18px; border-radius: 8px; font-weight: 600 !important; filter: brightness(1); transition: filter 0.15s; }
+    .nav-cta:hover { filter: brightness(0.92); }
+    .nav-auth-btn { background: #fff !important; color: #1a1a18 !important; padding: 8px 16px; border-radius: 8px; font-weight: 600 !important; border: 1.5px solid #d3d1c7 !important; cursor: pointer; font-size: 14px; font-family: inherit; }
+    .nav-auth-btn:hover { border-color: #1a1a18 !important; }
+
+    .cart-icon-link { position: relative; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 8px; text-decoration: none; background: #fff; border: 1.5px solid #d3d1c7; }
+    .cart-icon-link:hover { border-color: #1a1a18; }
+    .cart-badge { position: absolute; top: -4px; right: -4px; background: #E0468C; color: #fff; font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0 3px; }
+
+    .user-chip { display: none; align-items: center; gap: 8px; position: relative; cursor: pointer; }
+    .user-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; overflow: hidden; }
+    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .user-chip-name { font-size: 14px; font-weight: 600; color: #1a1a18; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .user-dropdown { display: none; position: absolute; top: 42px; right: 0; background: #fff; border: 1px solid #e8e7e2; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); min-width: 160px; z-index: 200; overflow: hidden; }
+    .user-dropdown.open { display: block; }
+    .user-dropdown button { width: 100%; text-align: left; background: none; border: none; padding: 12px 16px; font-size: 14px; color: #E24B4A; cursor: pointer; font-family: inherit; font-weight: 500; }
+    .user-dropdown button:hover { background: #FCEAEA; }
+
+    /* MOBILE CTA */
+    .mobile-auth-row { display: flex; gap: 10px; align-items: center; padding: 10px 20px; background: #eafbf1; border-bottom: 1px solid #e8e7e2; }
+
+    /* BREADCRUMB */
+    .breadcrumb { max-width: 1080px; margin: 24px auto 0; padding: 0 24px; font-size: 13px; color: #888780; }
+    .breadcrumb a { color: #888780; text-decoration: none; }
+    .breadcrumb a:hover { color: #1a1a18; }
+
+    /* PRODUCT LAYOUT */
+    .product-wrap { max-width: 1080px; margin: 0 auto; padding: 24px 24px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .product-image-box { background: #fff; border: 1px solid #e8e7e2; border-radius: 20px; aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; position: sticky; top: 96px; }
+    .product-image-box svg { width: 96px; height: 96px; margin-bottom: 20px; opacity: 0.35; }
+    .product-image-box .soon-text { font-size: 16px; font-weight: 600; color: #5f5e5a; }
+    .product-image-box .soon-sub { font-size: 13px; color: #888780; margin-top: 6px; }
+
+    .product-brand { font-size: 13px; color: #0F6E56; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; }
+    .product-title { font-size: 32px; font-weight: 600; letter-spacing: -0.8px; margin-bottom: 18px; }
+    .product-price { font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+    .product-price.tbd { color: #888780; font-size: 17px; font-weight: 500; }
+    .product-desc { font-size: 15px; color: #5f5e5a; line-height: 1.7; margin-bottom: 28px; max-width: 440px; }
+
+    .qty-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .qty-stepper { display: flex; align-items: center; border: 1.5px solid #d3d1c7; border-radius: 8px; overflow: hidden; }
+    .qty-stepper button { width: 38px; height: 42px; background: #fff; border: none; font-size: 18px; cursor: pointer; color: #1a1a18; }
+    .qty-stepper button:hover { background: #f3f2ee; }
+    .qty-stepper span { width: 40px; text-align: center; font-size: 15px; font-weight: 600; }
+
+    .primary-btn { width: 100%; max-width: 440px; height: 52px; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; color: #fff; background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%); transition: filter 0.15s; }
+    .primary-btn:hover { filter: brightness(0.92); }
+    .primary-btn:disabled { opacity: 0.6; cursor: default; }
+    .primary-btn.in-cart { background: #1a1a18; }
+
+    .product-note { font-size: 13px; color: #888780; margin-top: 14px; }
+
+    /* CART SUMMARY */
+    .cart-box { margin-top: 40px; background: #fff; border: 1px solid #e8e7e2; border-radius: 14px; padding: 22px; max-width: 440px; }
+    .cart-box h3 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+    .cart-empty { font-size: 14px; color: #888780; }
+    .cart-line { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid #f0efe9; }
+    .cart-line:first-of-type { border-top: none; }
+    .cart-line-name { font-size: 14px; font-weight: 500; }
+    .cart-line-sub { font-size: 12px; color: #888780; }
+    .cart-line-remove { background: none; border: none; color: #E24B4A; font-size: 12px; cursor: pointer; font-family: inherit; text-decoration: underline; margin-top: 3px; }
+    .cart-total { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-top: 12px; padding-top: 12px; border-top: 1px solid #f0efe9; }
+    .checkout-btn { width: 100%; height: 46px; margin-top: 16px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; color: #fff; background: #1a1a18; cursor: pointer; }
+    .checkout-btn:disabled { opacity: 0.5; cursor: default; }
+
+    /* MODAL (shared) */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999; align-items: center; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 16px; padding: 36px 32px; max-width: 420px; width: 90%; text-align: center; position: relative; }
+    .modal-box h3 { font-size: 22px; font-weight: 600; color: #1a1a18; margin-bottom: 8px; letter-spacing: -0.3px; }
+    .modal-box p { font-size: 14px; color: #5f5e5a; margin-bottom: 24px; line-height: 1.6; }
+    .modal-form { display: flex; flex-direction: column; gap: 10px; }
+    .modal-input { height: 46px; border: 1px solid #d3d1c7; border-radius: 8px; padding: 0 16px; font-size: 15px; color: #1a1a18; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+    .modal-input:focus { border-color: #0a8a5c; box-shadow: 0 0 0 3px rgba(10,138,92,0.12); }
+    .modal-btn { height: 46px; background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; filter: brightness(1); transition: filter 0.15s; }
+    .modal-btn:hover { filter: brightness(0.92); }
+    .modal-close { position: absolute; top: 14px; right: 18px; font-size: 22px; color: #888780; cursor: pointer; background: none; border: none; line-height: 1; }
+    .modal-success { display: none; padding: 16px; background: #E1F5EE; border-radius: 8px; color: #0F6E56; font-weight: 600; font-size: 14px; }
+
+    .auth-tabs { display: flex; gap: 4px; background: #f3f2ee; border-radius: 8px; padding: 4px; margin-bottom: 22px; }
+    .auth-tab { flex: 1; text-align: center; padding: 9px; border-radius: 6px; font-size: 14px; font-weight: 600; color: #888780; cursor: pointer; transition: all 0.15s; }
+    .auth-tab.active { background: #fff; color: #1a1a18; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .google-btn { height: 46px; width: 100%; background: #fff; border: 1.5px solid #d3d1c7; border-radius: 8px; font-size: 15px; font-weight: 600; color: #1a1a18; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; margin-bottom: 16px; }
+    .google-btn:hover { background: #f8f8f6; }
+    .auth-divider { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .auth-divider hr { flex: 1; border: none; border-top: 1px solid #e8e7e2; }
+    .auth-divider span { font-size: 12px; color: #888780; }
+    .auth-error { display: none; font-size: 13px; color: #E24B4A; margin-top: 10px; text-align: center; }
+    .auth-forgot { display: block; text-align: center; font-size: 13px; color: #1E90E0; text-decoration: none; margin-top: 14px; }
+    .auth-forgot:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid #e8e7e2; background: #eafbf1; padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+    .footer-copy { font-size: 12px; color: #888780; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12px; color: #888780; text-decoration: none; }
+    .footer-links a:hover { color: #1a1a18; }
+
+    @media (max-width: 760px) {
+      nav { padding: 14px 20px; }
+      .nav-links a:not(.cart-icon-link) { display: none; }
+      .product-wrap { grid-template-columns: 1fr; gap: 28px; padding: 16px 20px 60px; }
+      .product-image-box { position: static; }
+      footer { padding: 18px 20px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="index.html">
+      <img src="logo.png" alt="MyWalletto" />
+      <span class="logo-text">MyWalletto</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="order.html" class="active">Order</a>
+      <a href="order.html" class="cart-icon-link" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H21L19 15H8L6 6ZM6 6L5 3H2" stroke="#1a1a18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.4" fill="#1a1a18"/><circle cx="18" cy="19" r="1.4" fill="#1a1a18"/></svg>
+        <span id="cart-badge" class="cart-badge" style="display:none;">0</span>
+      </a>
+      <button id="nav-auth-btn" class="nav-auth-btn" onclick="openAuthModal(event)">Log In</button>
+      <div id="user-chip" class="user-chip" onclick="toggleUserDropdown(event)">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <span class="user-chip-name" id="user-chip-name"></span>
+        <div class="user-dropdown" id="user-dropdown">
+          <button onclick="doLogout(event)">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Order</div>
+
+  <div class="product-wrap">
+    <div class="product-image-box">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#1a1a18" stroke-width="1.5"/><path d="M3 9H21" stroke="#1a1a18" stroke-width="1.5"/><circle cx="17" cy="14" r="1.5" fill="#1a1a18"/></svg>
+      <div class="soon-text">Device photos will be available soon</div>
+      <div class="soon-sub">We're finishing production — real photos are coming.</div>
+    </div>
+
+    <div>
+      <div class="product-brand">MyWalletto</div>
+      <h1 class="product-title">Smart Wallet (Gen 1)</h1>
+      <div id="product-price" class="product-price tbd">Price to be announced</div>
+      <p class="product-desc">
+        Something new is coming from MyWalletto. We're not ready to share the details just yet — but it's going to change how you think about your wallet. Currently in production.
+      </p>
+
+      <div id="qty-row" class="qty-row" style="display:none;">
+        <div class="qty-stepper">
+          <button onclick="changeQty(-1)">−</button>
+          <span id="qty-display">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <button id="primary-btn" class="primary-btn" onclick="handlePrimaryClick(event)">Notify Me When Available</button>
+      <div class="product-note" id="product-note">You'll get an email the moment ordering opens.</div>
+
+      <div class="cart-box">
+        <h3>Your Cart</h3>
+        <div id="cart-content">
+          <p class="cart-empty">Your cart is empty.</p>
+        </div>
+        <button id="checkout-btn" class="checkout-btn" style="display:none;" onclick="startCheckout()">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-copy">&#169; 2026 MyWalletto, Inc. &middot; Palo Alto, CA</span>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:support@mywalletto.com">Contact</a>
+    </div>
+  </footer>
+
+  <!-- NOTIFY MODAL -->
+  <div class="modal-overlay" id="order-modal-overlay" onclick="closeOrderModalOutside(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+      <h3>Ordering opens soon</h3>
+      <p>MyWalletto will be available to order soon! Leave your email and we'll let you know the moment pre-orders go live.</p>
+      <div id="order-modal-form-wrap">
+        <div class="modal-form">
+          <input id="order-modal-email" class="modal-input" type="email" placeholder="your@email.com" />
+          <button class="modal-btn" onclick="submitOrderModal()">Notify me when I can order</button>
+        </div>
+      </div>
+      <div id="order-modal-success" class="modal-success">&#10003; Got it! We'll email you as soon as ordering opens.</div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="auth-modal-overlay" onclick="closeAuthModalOutside(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+      <h3 style="margin-bottom:18px;">Welcome to MyWalletto</h3>
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="auth-tab-signin" onclick="setAuthMode('signin', event)">Log In</div>
+        <div class="auth-tab" id="auth-tab-signup" onclick="setAuthMode('signup', event)">Sign Up</div>
+      </div>
+
+      <button class="google-btn" onclick="signInWithGoogle()">
+        <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84c-.21 1.13-.85 2.09-1.8 2.73v2.27h2.92c1.7-1.57 2.68-3.88 2.68-6.64z"/>
+          <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.27c-.81.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.71H.96v2.34C2.44 15.98 5.48 18 9 18z"/>
+          <path fill="#FBBC05" d="M3.97 10.7c-.18-.54-.28-1.11-.28-1.7s.1-1.16.28-1.7V4.96H.96C.35 6.17 0 7.55 0 9s.35 2.83.96 4.04l3.01-2.34z"/>
+          <path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.59-2.59C13.46.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.96l3.01 2.34C4.68 5.16 6.66 3.58 9 3.58z"/>
+        </svg>
+        Continue with Google
+      </button>
+      <div class="auth-divider"><hr><span>or</span><hr></div>
+
+      <form onsubmit="submitAuthForm(event)">
+        <div class="modal-form">
+          <input id="auth-email" class="modal-input" type="email" placeholder="your@email.com" required />
+          <input id="auth-password" class="modal-input" type="password" placeholder="Password" required minlength="6" />
+          <button id="auth-submit-btn" class="modal-btn" type="submit">Log In</button>
+        </div>
+      </form>
+      <a href="#" id="auth-forgot-link" class="auth-forgot" onclick="sendResetEmail(event)">Forgot password?</a>
+      <p id="auth-error" class="auth-error"></p>
+    </div>
+  </div>
+
+  <!-- FIREBASE -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDQfnyBJgIKZZNrONtYBiOrCc6ljbAcUlI",
+      authDomain: "wallet-app-d0331.firebaseapp.com",
+      projectId: "wallet-app-d0331",
+      storageBucket: "wallet-app-d0331.firebasestorage.app",
+      messagingSenderId: "793005159397",
+      appId: "1:793005159397:web:2ae841294b4374e363f50c"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    let authMode = 'signin';
+    function setAuthMode(mode, e) {
+      if (e) e.preventDefault();
+      authMode = mode;
+      document.getElementById('auth-tab-signin').classList.toggle('active', mode === 'signin');
+      document.getElementById('auth-tab-signup').classList.toggle('active', mode === 'signup');
+      document.getElementById('auth-submit-btn').textContent = mode === 'signin' ? 'Log In' : 'Create Account';
+      document.getElementById('auth-forgot-link').style.display = mode === 'signin' ? 'block' : 'none';
+      hideAuthError();
+    }
+    function openAuthModal(e) {
+      e.preventDefault();
+      hideAuthError();
+      document.getElementById('auth-email').value = '';
+      document.getElementById('auth-password').value = '';
+      document.getElementById('auth-modal-overlay').classList.add('open');
+      document.getElementById('auth-email').focus();
+    }
+    function closeAuthModal() { document.getElementById('auth-modal-overlay').classList.remove('open'); }
+    function closeAuthModalOutside(e) { if (e.target === document.getElementById('auth-modal-overlay')) closeAuthModal(); }
+    function showAuthError(msg) { const el = document.getElementById('auth-error'); el.textContent = msg; el.style.display = 'block'; }
+    function hideAuthError() { document.getElementById('auth-error').style.display = 'none'; }
+
+    async function submitAuthForm(e) {
+      e.preventDefault();
+      hideAuthError();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const btn = document.getElementById('auth-submit-btn');
+      if (!email || !password) { showAuthError('Please fill in both fields.'); return; }
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.textContent = 'Please wait...';
+      try {
+        if (authMode === 'signin') {
+          await auth.signInWithEmailAndPassword(email, password);
+        } else {
+          const cred = await auth.createUserWithEmailAndPassword(email, password);
+          await db.collection('users').doc(cred.user.uid).set({ email: email }, { merge: true });
+        }
+        closeAuthModal();
+      } catch (err) {
+        showAuthError(friendlyAuthError(err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    async function signInWithGoogle() {
+      hideAuthError();
+      const provider = new firebase.auth.GoogleAuthProvider();
+      try {
+        const result = await auth.signInWithPopup(provider);
+        await db.collection('users').doc(result.user.uid).set({
+          email: result.user.email,
+          displayName: result.user.displayName || null,
+          photoUrl: result.user.photoURL || null
+        }, { merge: true });
+        closeAuthModal();
+      } catch (err) {
+        showAuthError(friendlyAuthError(err));
+      }
+    }
+
+    async function sendResetEmail(e) {
+      e.preventDefault();
+      hideAuthError();
+      const email = document.getElementById('auth-email').value.trim();
+      if (!email) { showAuthError('Enter your email above first, then click "Forgot password?".'); return; }
+      try {
+        await auth.sendPasswordResetEmail(email);
+        showAuthError('Password reset email sent — check your inbox.');
+        document.getElementById('auth-error').style.color = '#0F6E56';
+      } catch (err) {
+        showAuthError(friendlyAuthError(err));
+      }
+    }
+
+    function friendlyAuthError(err) {
+      const map = {
+        'auth/invalid-email': 'That email address looks invalid.',
+        'auth/user-not-found': 'No account found with that email.',
+        'auth/wrong-password': 'Incorrect password.',
+        'auth/invalid-credential': 'Incorrect email or password.',
+        'auth/email-already-in-use': 'An account already exists with that email — try logging in instead.',
+        'auth/weak-password': 'Password should be at least 6 characters.',
+        'auth/popup-closed-by-user': 'Google sign-in was closed before completing.'
+      };
+      return map[err.code] || 'Something went wrong. Please try again.';
+    }
+
+    function toggleUserDropdown(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    }
+    document.addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    });
+    async function doLogout(e) {
+      e.stopPropagation();
+      await auth.signOut();
+    }
+
+    function openOrderModal(e) { if (e) e.preventDefault(); document.getElementById('order-modal-overlay').classList.add('open'); document.getElementById('order-modal-email').focus(); }
+    function closeOrderModal() { document.getElementById('order-modal-overlay').classList.remove('open'); }
+    function closeOrderModalOutside(e) { if (e.target === document.getElementById('order-modal-overlay')) closeOrderModal(); }
+    async function submitOrderModal() {
+      const email = document.getElementById('order-modal-email');
+      const btn = document.querySelector('#order-modal-form-wrap .modal-btn');
+      const wrap = document.getElementById('order-modal-form-wrap');
+      const success = document.getElementById('order-modal-success');
+      if (!email.value || !email.value.includes('@')) { email.style.borderColor='#E24B4A'; email.focus(); return; }
+      btn.textContent = 'Sending...'; btn.disabled = true;
+      try {
+        const res = await fetch('https://formspree.io/f/maqkbrlv', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ email: email.value, interest: 'pre-order' })
+        });
+        if (res.ok) { wrap.style.display='none'; success.style.display='block'; }
+        else { btn.textContent='Try again'; btn.disabled=false; }
+      } catch { btn.textContent='Try again'; btn.disabled=false; }
+    }
+
+    // ---- PRODUCT / CART ----
+    let productConfig = { available: false, price_cents: null, currency: 'usd', stripe_price_id: null };
+    let currentQty = 1;
+    let cartQty = 0;
+
+    async function loadProductConfig() {
+      try {
+        const snap = await db.collection('config').doc('product').get();
+        if (snap.exists) productConfig = Object.assign(productConfig, snap.data());
+      } catch (err) { console.warn('Could not load product config', err); }
+      applyProductConfigToUI();
+    }
+
+    function applyProductConfigToUI() {
+      const isReady = !!(productConfig.available && productConfig.price_cents);
+      const priceEl = document.getElementById('product-price');
+      const primaryBtn = document.getElementById('primary-btn');
+      const note = document.getElementById('product-note');
+      const qtyRow = document.getElementById('qty-row');
+      if (isReady) {
+        priceEl.textContent = '$' + (productConfig.price_cents / 100).toFixed(2);
+        priceEl.classList.remove('tbd');
+        qtyRow.style.display = 'flex';
+        note.textContent = 'Ships once your order is confirmed.';
+        primaryBtn.disabled = false;
+      } else {
+        priceEl.textContent = 'Price to be announced';
+        priceEl.classList.add('tbd');
+        qtyRow.style.display = 'none';
+        note.textContent = "You'll get an email the moment ordering opens.";
+      }
+      renderPrimaryButton();
+    }
+
+    function renderPrimaryButton() {
+      const btn = document.getElementById('primary-btn');
+      const isReady = !!(productConfig.available && productConfig.price_cents);
+      if (!isReady) {
+        btn.textContent = 'Notify Me When Available';
+        btn.classList.remove('in-cart');
+        return;
+      }
+      if (cartQty > 0) {
+        btn.textContent = 'In Cart (' + cartQty + ') — Add More';
+        btn.classList.add('in-cart');
+      } else {
+        btn.textContent = 'Add to Cart';
+        btn.classList.remove('in-cart');
+      }
+    }
+
+    function changeQty(delta) {
+      currentQty = Math.max(1, currentQty + delta);
+      document.getElementById('qty-display').textContent = currentQty;
+    }
+
+    function handlePrimaryClick(e) {
+      e.preventDefault();
+      const isReady = !!(productConfig.available && productConfig.price_cents);
+      if (!isReady) { openOrderModal(e); return; }
+      if (!auth.currentUser) { openAuthModal(e); return; }
+      addToCart(currentQty);
+    }
+
+    async function addToCart(qty) {
+      const newQty = cartQty + qty;
+      try {
+        await db.collection('carts').doc(auth.currentUser.uid).set({
+          qty: newQty,
+          price_cents: productConfig.price_cents,
+          stripe_price_id: productConfig.stripe_price_id || null,
+          updated_at: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        cartQty = newQty;
+        renderPrimaryButton();
+        renderCart();
+      } catch (err) { console.error('Could not update cart', err); }
+    }
+
+    async function removeFromCart() {
+      if (!auth.currentUser) return;
+      try {
+        await db.collection('carts').doc(auth.currentUser.uid).set({ qty: 0 }, { merge: true });
+        cartQty = 0;
+        renderPrimaryButton();
+        renderCart();
+      } catch (err) { console.error('Could not update cart', err); }
+    }
+
+    async function loadCart() {
+      cartQty = 0;
+      if (auth.currentUser) {
+        try {
+          const doc = await db.collection('carts').doc(auth.currentUser.uid).get();
+          if (doc.exists) cartQty = doc.data().qty || 0;
+        } catch (err) { console.warn('Could not load cart', err); }
+      }
+      renderPrimaryButton();
+      renderCart();
+      updateCartBadge();
+    }
+
+    function renderCart() {
+      const content = document.getElementById('cart-content');
+      const checkoutBtn = document.getElementById('checkout-btn');
+      if (cartQty <= 0) {
+        content.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+        checkoutBtn.style.display = 'none';
+        return;
+      }
+      const unitPrice = productConfig.price_cents || 0;
+      const total = ((unitPrice * cartQty) / 100).toFixed(2);
+      content.innerHTML =
+        '<div class="cart-line">' +
+          '<div><div class="cart-line-name">MyWalletto Smart Wallet</div>' +
+            '<div class="cart-line-sub">Qty: ' + cartQty + '</div>' +
+            '<button class="cart-line-remove" onclick="removeFromCart()">Remove</button></div>' +
+          '<div>$' + total + '</div>' +
+        '</div>' +
+        '<div class="cart-total"><span>Total</span><span>$' + total + '</span></div>';
+      checkoutBtn.style.display = 'block';
+      checkoutBtn.disabled = !productConfig.stripe_price_id;
+    }
+
+    function updateCartBadge() {
+      const el = document.getElementById('cart-badge');
+      if (!el) return;
+      if (cartQty > 0) { el.textContent = cartQty; el.style.display = 'flex'; }
+      else { el.style.display = 'none'; }
+    }
+
+    async function startCheckout() {
+      if (!auth.currentUser) { openAuthModal({ preventDefault(){} }); return; }
+      try {
+        const idToken = await auth.currentUser.getIdToken();
+        const res = await fetch('https://wallet-server-a30b.onrender.com/api/checkout/create-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken },
+          body: JSON.stringify({ qty: cartQty })
+        });
+        const data = await res.json();
+        if (data && data.url) { window.location.href = data.url; }
+        else { alert('Checkout is not available yet. Please try again shortly.'); }
+      } catch (err) {
+        console.error('Checkout error', err);
+        alert('Checkout is not available yet. Please try again shortly.');
+      }
+    }
+
+    auth.onAuthStateChanged(function(user) {
+      const loginBtn = document.getElementById('nav-auth-btn');
+      const chip = document.getElementById('user-chip');
+      if (user) {
+        const label = user.displayName || (user.email ? user.email.split('@')[0] : 'Account');
+        const initial = label.charAt(0).toUpperCase();
+        document.getElementById('user-chip-name').textContent = label;
+        const avatarEl = document.getElementById('user-avatar');
+        if (user.photoURL) { avatarEl.innerHTML = '<img src="' + user.photoURL + '" alt="">'; }
+        else { avatarEl.textContent = initial; }
+        loginBtn.style.display = 'none';
+        chip.style.display = 'flex';
+      } else {
+        loginBtn.style.display = 'inline-block';
+        chip.style.display = 'none';
+      }
+      loadCart();
+    });
+
+    loadProductConfig();
+  </script>
+</body>
+</html>
