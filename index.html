@@ -537,19 +537,22 @@
     async function deleteAccountNow() {
       const user = auth.currentUser;
       if (!user) return;
-      const uid = user.uid;
       try {
-        try { await db.collection('users').doc(uid).delete(); } catch (err) { console.warn('Could not delete user doc', err); }
-        try { await db.collection('carts').doc(uid).delete(); } catch (err) { console.warn('Could not delete cart doc', err); }
-        await user.delete();
-        alert('Your account has been deleted.');
-      } catch (err) {
-        if (err.code === 'auth/requires-recent-login') {
-          alert('For security, please log out and log back in, then try deleting your account again.');
+        const idToken = await user.getIdToken();
+        const res = await fetch('https://wallet-server-a30b.onrender.com/api/account/delete', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + idToken }
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+          alert('Your account has been deleted.');
         } else {
           alert('Could not delete your account. Please try again.');
-          console.error(err);
+          console.error(data);
         }
+      } catch (err) {
+        console.error(err);
+        alert('Could not delete your account. Please check your connection and try again.');
       }
     }
 
