@@ -170,6 +170,7 @@
     <div>
       <div class="product-brand">MyWalletto</div>
       <h1 class="product-title">Smart Wallet (Gen 1)</h1>
+      <div style="display:inline-block; font-size:11px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase; color:#1a1a1a; background:#f0f0f0; border:1px solid #e8e7e2; padding:4px 10px; border-radius:999px; margin-bottom:14px;">Patent Pending</div>
       <div id="product-price" class="product-price tbd">Price to be announced</div>
       <p class="product-desc">
         Something new is coming from MyWalletto. We're not ready to share the details just yet — but it's going to change how you think about your wallet. Currently in production.
@@ -197,7 +198,7 @@
   </div>
 
   <footer>
-    <span class="footer-copy">&#169; 2026 MyWalletto, Inc. &middot; Palo Alto, CA</span>
+    <span class="footer-copy">&#169; 2026 MyWalletto, Inc. &middot; Palo Alto, CA &middot; Patent Pending</span>
     <div class="footer-links">
       <a href="about.html">About</a>
       <a href="privacy.html">Privacy Policy</a>
@@ -387,7 +388,7 @@
         'auth/weak-password': 'Password should be at least 6 characters.',
         'auth/popup-closed-by-user': 'Google sign-in was closed before completing.'
       };
-      return map[err.code] || 'Something went wrong. Please try again.';
+      return map[err.code] || ('Error (' + (err.code || 'unknown') + '): ' + (err.message || 'Please try again.'));
     }
 
     function openShippingModal(e) {
