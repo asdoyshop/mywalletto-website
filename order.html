@@ -7,10 +7,10 @@
   <meta name="description" content="Order the new MyWalletto product. Launching soon." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #eafbf1; color: #1a1a18; min-height: 100vh; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #ffffff; color: #1a1a18; min-height: 100vh; }
 
     /* NAV */
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: #eafbf1; border-bottom: 1px solid #e8e7e2; position: sticky; top: 0; z-index: 100; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: #ffffff; border-bottom: 1px solid #e8e7e2; position: sticky; top: 0; z-index: 100; }
     .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     .logo img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
     .logo-text { font-size: 18px; font-weight: 600; color: #1a1a18; letter-spacing: -0.3px; }
@@ -18,17 +18,17 @@
     .nav-links a { font-size: 14px; color: #5f5e5a; text-decoration: none; transition: color 0.15s; }
     .nav-links a:hover { color: #1a1a18; }
     .nav-links a.active { color: #1a1a18; font-weight: 600; }
-    .nav-cta { background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%) !important; color: #fff !important; padding: 8px 18px; border-radius: 8px; font-weight: 600 !important; filter: brightness(1); transition: filter 0.15s; }
+    .nav-cta { background: #111111 !important; color: #fff !important; padding: 8px 18px; border-radius: 999px; font-weight: 600 !important; filter: brightness(1); transition: filter 0.15s; }
     .nav-cta:hover { filter: brightness(0.92); }
     .nav-auth-btn { background: #fff !important; color: #1a1a18 !important; padding: 8px 16px; border-radius: 8px; font-weight: 600 !important; border: 1.5px solid #d3d1c7 !important; cursor: pointer; font-size: 14px; font-family: inherit; }
     .nav-auth-btn:hover { border-color: #1a1a18 !important; }
 
     .cart-icon-link { position: relative; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 8px; text-decoration: none; background: #fff; border: 1.5px solid #d3d1c7; }
     .cart-icon-link:hover { border-color: #1a1a18; }
-    .cart-badge { position: absolute; top: -4px; right: -4px; background: #E0468C; color: #fff; font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0 3px; }
+    .cart-badge { position: absolute; top: -4px; right: -4px; background: #1a1a1a; color: #fff; font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0 3px; }
 
     .user-chip { display: none; align-items: center; gap: 8px; position: relative; cursor: pointer; }
-    .user-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; overflow: hidden; }
+    .user-avatar { width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; overflow: hidden; }
     .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .user-chip-name { font-size: 14px; font-weight: 600; color: #1a1a18; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .user-dropdown { display: none; position: absolute; top: 42px; right: 0; background: #fff; border: 1px solid #e8e7e2; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); min-width: 160px; z-index: 200; overflow: hidden; }
@@ -40,7 +40,7 @@
     .user-dropdown hr { border: none; border-top: 1px solid #e8e7e2; margin: 4px 0; }
 
     /* MOBILE CTA */
-    .mobile-auth-row { display: flex; gap: 10px; align-items: center; padding: 10px 20px; background: #eafbf1; border-bottom: 1px solid #e8e7e2; }
+    .mobile-auth-row { display: flex; gap: 10px; align-items: center; padding: 10px 20px; background: #ffffff; border-bottom: 1px solid #e8e7e2; }
 
     /* BREADCRUMB */
     .breadcrumb { max-width: 1080px; margin: 24px auto 0; padding: 0 24px; font-size: 13px; color: #888780; }
@@ -54,7 +54,7 @@
     .product-image-box .soon-text { font-size: 16px; font-weight: 600; color: #5f5e5a; }
     .product-image-box .soon-sub { font-size: 13px; color: #888780; margin-top: 6px; }
 
-    .product-brand { font-size: 13px; color: #0F6E56; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; }
+    .product-brand { font-size: 13px; color: #1a1a1a; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; }
     .product-title { font-size: 32px; font-weight: 600; letter-spacing: -0.8px; margin-bottom: 18px; }
     .product-price { font-size: 24px; font-weight: 600; margin-bottom: 6px; }
     .product-price.tbd { color: #888780; font-size: 17px; font-weight: 500; }
@@ -66,7 +66,7 @@
     .qty-stepper button:hover { background: #f3f2ee; }
     .qty-stepper span { width: 40px; text-align: center; font-size: 15px; font-weight: 600; }
 
-    .primary-btn { width: 100%; max-width: 440px; height: 52px; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; color: #fff; background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%); transition: filter 0.15s; }
+    .primary-btn { width: 100%; max-width: 440px; height: 52px; border: none; border-radius: 999px; font-size: 16px; font-weight: 600; cursor: pointer; color: #fff; background: #111111; transition: filter 0.15s; }
     .primary-btn:hover { filter: brightness(0.92); }
     .primary-btn:disabled { opacity: 0.6; cursor: default; }
     .primary-btn.in-cart { background: #1a1a18; }
@@ -94,11 +94,11 @@
     .modal-box p { font-size: 14px; color: #5f5e5a; margin-bottom: 24px; line-height: 1.6; }
     .modal-form { display: flex; flex-direction: column; gap: 10px; }
     .modal-input { height: 46px; border: 1px solid #d3d1c7; border-radius: 8px; padding: 0 16px; font-size: 15px; color: #1a1a18; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
-    .modal-input:focus { border-color: #0a8a5c; box-shadow: 0 0 0 3px rgba(10,138,92,0.12); }
-    .modal-btn { height: 46px; background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; filter: brightness(1); transition: filter 0.15s; }
+    .modal-input:focus { border-color: #1a1a1a; box-shadow: 0 0 0 3px rgba(0,0,0,0.12); }
+    .modal-btn { height: 46px; background: #111111; color: #fff; border: none; border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer; filter: brightness(1); transition: filter 0.15s; }
     .modal-btn:hover { filter: brightness(0.92); }
     .modal-close { position: absolute; top: 14px; right: 18px; font-size: 22px; color: #888780; cursor: pointer; background: none; border: none; line-height: 1; }
-    .modal-success { display: none; padding: 16px; background: #E1F5EE; border-radius: 8px; color: #0F6E56; font-weight: 600; font-size: 14px; }
+    .modal-success { display: none; padding: 16px; background: #f0f0f0; border-radius: 8px; color: #1a1a1a; font-weight: 600; font-size: 14px; }
 
     .auth-tabs { display: flex; gap: 4px; background: #f3f2ee; border-radius: 8px; padding: 4px; margin-bottom: 22px; }
     .auth-tab { flex: 1; text-align: center; padding: 9px; border-radius: 6px; font-size: 14px; font-weight: 600; color: #888780; cursor: pointer; transition: all 0.15s; }
@@ -109,11 +109,11 @@
     .auth-divider hr { flex: 1; border: none; border-top: 1px solid #e8e7e2; }
     .auth-divider span { font-size: 12px; color: #888780; }
     .auth-error { display: none; font-size: 13px; color: #E24B4A; margin-top: 10px; text-align: center; }
-    .auth-forgot { display: block; text-align: center; font-size: 13px; color: #1E90E0; text-decoration: none; margin-top: 14px; }
+    .auth-forgot { display: block; text-align: center; font-size: 13px; color: #111111; text-decoration: none; margin-top: 14px; }
     .auth-forgot:hover { text-decoration: underline; }
 
     /* FOOTER */
-    footer { border-top: 1px solid #e8e7e2; background: #eafbf1; padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+    footer { border-top: 1px solid #e8e7e2; background: #ffffff; padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
     .footer-copy { font-size: 12px; color: #888780; }
     .footer-links { display: flex; gap: 20px; }
     .footer-links a { font-size: 12px; color: #888780; text-decoration: none; }
@@ -277,7 +277,7 @@
         </div>
       </form>
       <p id="shipping-error" class="auth-error"></p>
-      <p id="shipping-success" style="display:none; font-size:13px; color:#0F6E56; font-weight:600; text-align:center; margin-top:12px;">&#10003; Saved.</p>
+      <p id="shipping-success" style="display:none; font-size:13px; color:#1a1a1a; font-weight:600; text-align:center; margin-top:12px;">&#10003; Saved.</p>
     </div>
   </div>
 
@@ -371,7 +371,7 @@
       try {
         await auth.sendPasswordResetEmail(email);
         showAuthError('Password reset email sent — check your inbox.');
-        document.getElementById('auth-error').style.color = '#0F6E56';
+        document.getElementById('auth-error').style.color = '#1a1a1a';
       } catch (err) {
         showAuthError(friendlyAuthError(err));
       }

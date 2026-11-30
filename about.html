@@ -7,7 +7,7 @@
   <meta name="description" content="Learn about MyWalletto, a Palo Alto-based technology company building the next generation of personal finance tools." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #eaf3fb; color: #1a1a18; min-height: 100vh; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #ffffff; color: #1a1a18; min-height: 100vh; }
 
     /* NAV */
     nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: #fff; border-bottom: 1px solid #e8e7e2; position: sticky; top: 0; z-index: 100; }
@@ -18,17 +18,17 @@
     .nav-links a { font-size: 14px; color: #5f5e5a; text-decoration: none; transition: color 0.15s; }
     .nav-links a:hover { color: #1a1a18; }
     .nav-links a.active { color: #1a1a18; font-weight: 600; }
-    .nav-cta { background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%) !important; color: #fff !important; padding: 8px 18px; border-radius: 8px; font-weight: 600 !important; filter: brightness(1); transition: filter 0.15s; }
+    .nav-cta { background: #111111 !important; color: #fff !important; padding: 8px 18px; border-radius: 999px; font-weight: 600 !important; filter: brightness(1); transition: filter 0.15s; }
     .nav-cta:hover { filter: brightness(0.92); }
 
     /* MOBILE NAV */
     .mobile-cta { display: none; padding: 16px 20px; background: #fff; border-bottom: 1px solid #e8e7e2; }
-    .mobile-cta a { display: block; text-align: center; background: #0a8a5c; color: #fff; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+    .mobile-cta a { display: block; text-align: center; background: #1a1a1a; color: #fff; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
 
     /* HERO */
     .page-hero { background: #fff; padding: 72px 48px 56px; border-bottom: 1px solid #e8e7e2; }
     .page-hero-inner { max-width: 640px; }
-    .section-label { font-size: 11px; font-weight: 600; color: #0F6E56; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 14px; }
+    .section-label { font-size: 11px; font-weight: 600; color: #1a1a1a; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 14px; }
     .page-hero h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 600; color: #1a1a18; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 18px; }
     .page-hero p { font-size: 17px; color: #5f5e5a; line-height: 1.7; max-width: 520px; }
 
@@ -39,7 +39,7 @@
     .mission p { font-size: 16px; color: #5f5e5a; line-height: 1.75; margin-bottom: 16px; }
 
     /* VALUES */
-    .values { background: #eaf3fb; padding: 72px 48px; border-bottom: 1px solid #e8e7e2; }
+    .values { background: #ffffff; padding: 72px 48px; border-bottom: 1px solid #e8e7e2; }
     .values-inner { max-width: 900px; margin: 0 auto; }
     .values h2 { font-size: 28px; font-weight: 600; color: #1a1a18; letter-spacing: -0.5px; margin-bottom: 40px; }
     .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -53,17 +53,17 @@
     .company-inner { max-width: 900px; margin: 0 auto; }
     .company h2 { font-size: 28px; font-weight: 600; color: #1a1a18; letter-spacing: -0.5px; margin-bottom: 32px; }
     .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .info-card { background: #eaf3fb; border: 1px solid #e8e7e2; border-radius: 12px; padding: 24px; }
+    .info-card { background: #ffffff; border: 1px solid #e8e7e2; border-radius: 12px; padding: 24px; }
     .info-label { font-size: 11px; font-weight: 600; color: #888780; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 8px; }
     .info-value { font-size: 16px; color: #1a1a18; font-weight: 500; line-height: 1.5; }
-    .info-value a { color: #0a8a5c; text-decoration: none; }
+    .info-value a { color: #1a1a1a; text-decoration: none; }
     .info-value a:hover { text-decoration: underline; }
 
     /* CTA */
-    .cta-section { background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%); padding: 72px 48px; text-align: center; }
+    .cta-section { background: #111111; padding: 72px 48px; text-align: center; }
     .cta-section h2 { font-size: 30px; font-weight: 600; color: #fff; letter-spacing: -0.5px; margin-bottom: 14px; }
     .cta-section p { font-size: 16px; color: rgba(255,255,255,0.8); margin-bottom: 32px; }
-    .cta-btn { display: inline-block; background: #fff; color: #1E90E0; padding: 14px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; transition: opacity 0.15s; }
+    .cta-btn { display: inline-block; background: #fff; color: #111111; padding: 14px 32px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: opacity 0.15s; }
     .cta-btn:hover { opacity: 0.9; }
 
     /* FOOTER */
@@ -97,11 +97,11 @@
     .modal-box p { font-size: 14px; color: #5f5e5a; margin-bottom: 24px; line-height: 1.6; }
     .modal-form { display: flex; flex-direction: column; gap: 10px; }
     .modal-input { height: 46px; border: 1px solid #d3d1c7; border-radius: 8px; padding: 0 16px; font-size: 15px; color: #1a1a18; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
-    .modal-input:focus { border-color: #0a8a5c; box-shadow: 0 0 0 3px rgba(10,138,92,0.12); }
-    .modal-btn { height: 46px; background: linear-gradient(135deg, #23C56E 0%, #1E90E0 100%); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; filter: brightness(1); transition: filter 0.15s; }
+    .modal-input:focus { border-color: #1a1a1a; box-shadow: 0 0 0 3px rgba(0,0,0,0.12); }
+    .modal-btn { height: 46px; background: #111111; color: #fff; border: none; border-radius: 999px; font-size: 15px; font-weight: 600; cursor: pointer; filter: brightness(1); transition: filter 0.15s; }
     .modal-btn:hover { filter: brightness(0.92); }
     .modal-close { position: absolute; top: 14px; right: 18px; font-size: 22px; color: #888780; cursor: pointer; background: none; border: none; line-height: 1; }
-    .modal-success { display: none; padding: 16px; background: #E1F5EE; border-radius: 8px; color: #0F6E56; font-weight: 600; font-size: 14px; }
+    .modal-success { display: none; padding: 16px; background: #f0f0f0; border-radius: 8px; color: #1a1a1a; font-weight: 600; font-size: 14px; }
   </style>
 </head>
 <body>
@@ -122,7 +122,7 @@
 
   <!-- MOBILE CTA -->
   <div class="mobile-cta">
-    <a href="#" onclick="openModal(event)">Join the Waitlist</a>
+    <a href="#" onclick="openModal(event)">Join Waitlist</a>
   </div>
 
   <!-- PAGE HERO -->
@@ -211,7 +211,7 @@
   <div class="cta-section">
     <h2>Be the first to experience it</h2>
     <p>Join hundreds of people already waiting for MyWalletto to launch.</p>
-    <a href="#" class="cta-btn" onclick="openModal(event)">Join the Waitlist</a>
+    <a href="#" class="cta-btn" onclick="openModal(event)">Join Waitlist</a>
   </div>
 
   <!-- FOOTER -->
@@ -229,14 +229,14 @@
   <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal()">&times;</button>
-      <h3>Join the Waitlist</h3>
+      <h3>Join Waitlist</h3>
       <p>Be the first to experience MyWalletto when we launch. No spam, ever.</p>
       <div id="modal-form-wrap">
         <div class="modal-form">
           <input id="modal-email" class="modal-input" type="email" placeholder="your@email.com" />
           <button class="modal-btn" onclick="submitModal()">Notify me</button>
         </div>
-        <p style="font-size:12px;color:#0F6E56;margin-top:10px;">&#128293; 345 people already joined</p>
+        <p style="font-size:12px;color:#1a1a1a;margin-top:10px;">&#128293; 345 people already joined</p>
       </div>
       <div id="modal-success" class="modal-success">&#10003; You're on the list! We'll be in touch.</div>
     </div>
