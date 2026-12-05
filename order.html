@@ -437,7 +437,7 @@
 
     function getMfaRecaptcha() {
       if (!mfaRecaptchaVerifier) {
-        mfaRecaptchaVerifier = new firebase.auth.RecaptchaVerifier('mfa-recaptcha-container', { size: 'invisible' }, auth);
+        mfaRecaptchaVerifier = new firebase.auth.RecaptchaVerifier('mfa-recaptcha-container', { size: 'invisible' }, firebase.app());
       }
       return mfaRecaptchaVerifier;
     }
