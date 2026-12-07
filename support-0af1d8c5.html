@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyWalletto Admin Panel</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; display: flex; height: 100vh; background: #f0f2f5; }
+  #sidebar { width: 350px; background: #1a1a2e; color: white; overflow-y: auto; display: flex; flex-direction: column; }
+  #sidebar-header { padding: 20px; background: #0d0d0d; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222; }
+  #sidebar h2 { font-size: 16px; }
+  .logout-btn { background: #f44336; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
+  .logout-btn:hover { background: #d32f2f; }
+  #chat-list { flex: 1; overflow-y: auto; }
+  .chat-item { padding: 15px 20px; cursor: pointer; border-bottom: 1px solid #262642; transition: background 0.2s; }
+  .chat-item:hover { background: #16213e; }
+  .chat-item.active { background: #3f51b5; }
+  .chat-item .who { font-weight: bold; color: white; }
+  .chat-item .last-msg { font-size: 13px; color: #aaa; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat-item .status-box { font-size: 11px; margin-top: 6px; display: inline-block; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; font-weight: bold; }
+  .status-box.open { background: #f44336; color: white; }
+  .status-box.replied { background: #4caf50; color: white; }
+
+  #main { flex: 1; display: flex; flex-direction: column; background: #f7f9fa; }
+  #chat-header { padding: 18px 20px; background: white; border-bottom: 1px solid #e0e0e0; font-weight: bold; font-size: 16px; color: #333; }
+  #messages { flex: 1; overflow-y: auto; padding: 20px; display: none; flex-direction: column; }
+  .msg { margin-bottom: 12px; display: flex; flex-direction: column; width: 100%; }
+  .msg.user { align-items: flex-start; }
+  .msg.admin { align-items: flex-end; }
+  .bubble { padding: 11px 15px; border-radius: 16px; max-width: 65%; font-size: 14px; line-height: 1.4; word-wrap: break-word; white-space: pre-wrap; }
+  .msg.user .bubble { background: white; color: #333; border-radius: 4px 16px 16px 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+  .msg.admin .bubble { background: #3f51b5; color: white; border-radius: 16px 4px 16px 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+  .sender-label { font-size: 11px; color: #777; margin-bottom: 4px; padding: 0 4px; }
+
+  #input-area { padding: 15px; background: white; border-top: 1px solid #e0e0e0; display: none; gap: 10px; align-items: center; }
+  #input-area input { flex: 1; padding: 12px 20px; border: 1px solid #ddd; border-radius: 25px; outline: none; font-size: 14px; }
+  #input-area button { padding: 12px 25px; background: #3f51b5; color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 14px; font-weight: bold; }
+  #input-area button:hover { background: #303f9f; }
+  #no-chat { flex: 1; display: flex; align-items: center; justify-content: center; color: #999; font-size: 16px; background: #f7f9fa; }
+
+  /* Login screen */
+  #login { position: fixed; inset: 0; background: #1a1a2e; display: flex; align-items: center; justify-content: center; z-index: 10; }
+  #login form { background: white; padding: 32px; border-radius: 12px; width: 340px; display: flex; flex-direction: column; gap: 12px; }
+  #login h2 { font-size: 18px; color: #1a1a2e; margin-bottom: 4px; }
+  #login input { padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+  #login button { padding: 12px; background: #3f51b5; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  #login-error { color: #d32f2f; font-size: 13px; min-height: 16px; }
+</style>
+</head>
+<body>
+
+<!-- Sign-in: the Firestore rules only let the support admin account read
+     or answer support chats, so nothing loads until this succeeds. -->
+<div id="login">
+  <form id="login-form">
+    <h2>🔐 MyWalletto Support — Admin</h2>
+    <input type="email" id="login-email" placeholder="Admin email" autocomplete="username" required>
+    <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required>
+    <button type="submit" id="login-btn">Sign in</button>
+    <div id="login-error"></div>
+  </form>
+</div>
+
+<div id="sidebar">
+  <div id="sidebar-header">
+    <h2>🔐 MyWalletto Support</h2>
+    <button class="logout-btn" onclick="logoutAdmin()">Log Out</button>
+  </div>
+  <div id="chat-list"></div>
+</div>
+
+<div id="main">
+  <div id="chat-header">Support</div>
+  <div id="no-chat">👈 Select a user from the left panel</div>
+  <div id="messages"></div>
+  <div id="input-area">
+    <input type="text" id="msg-input" placeholder="Type your reply...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getFirestore, collection, doc, onSnapshot, addDoc, updateDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDQfnyBJgIKZZNrONtYBiOrCc6ljbAcUlI",
+    authDomain: "wallet-app-d0331.firebaseapp.com",
+    projectId: "wallet-app-d0331",
+    storageBucket: "wallet-app-d0331.firebasestorage.app",
+    messagingSenderId: "793005159397",
+    appId: "1:793005159397:web:c3dee22c6b4d65cc63f50c"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+  // Not remembered between visits: the panel is opened as a local file,
+  // and asking for the password each time is the safer default anyway.
+  await setPersistence(auth, inMemoryPersistence);
+
+  let selectedChatId = null;
+  let messagesUnsub = null;
+  let chatsUnsub = null;
+
+  // ── Sign in / out ─────────────────────────────────────────────────────
+  document.getElementById("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = document.getElementById("login-error");
+    const btn = document.getElementById("login-btn");
+    err.textContent = "";
+    btn.disabled = true;
+    try {
+      await signInWithEmailAndPassword(auth,
+        document.getElementById("login-email").value.trim(),
+        document.getElementById("login-password").value);
+    } catch (ex) {
+      err.textContent = "Sign-in failed: " + (ex.code || ex.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  window.logoutAdmin = async function() {
+    if (confirm("Are you sure you want to log out from Admin Panel?")) {
+      await signOut(auth);
+    }
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    document.getElementById("login").style.display = user ? "none" : "flex";
+    if (user) {
+      startChatList();
+    } else {
+      if (chatsUnsub) { chatsUnsub(); chatsUnsub = null; }
+      if (messagesUnsub) { messagesUnsub(); messagesUnsub = null; }
+      selectedChatId = null;
+      document.getElementById("chat-list").replaceChildren();
+      document.getElementById("messages").replaceChildren();
+      document.getElementById("messages").style.display = "none";
+      document.getElementById("input-area").style.display = "none";
+      document.getElementById("no-chat").style.display = "flex";
+      document.getElementById("chat-header").textContent = "Support";
+      document.getElementById("login-password").value = "";
+    }
+  });
+
+  // Small helper: builds an element whose text is set with textContent,
+  // NEVER innerHTML — user messages are shown as plain text, so a message
+  // containing HTML/JavaScript can't run inside this panel.
+  function el(tag, className, text) {
+    const e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  // ── Chat list ─────────────────────────────────────────────────────────
+  function startChatList() {
+    if (chatsUnsub) chatsUnsub();
+    chatsUnsub = onSnapshot(collection(db, "support_chats"), (snapshot) => {
+      const chatList = document.getElementById("chat-list");
+      chatList.replaceChildren();
+
+      if (snapshot.empty) {
+        const p = el("p", null, "No conversations yet");
+        p.style.cssText = "padding:20px;color:#aaa;";
+        chatList.appendChild(p);
+        return;
+      }
+
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        const chatId = docSnap.id;
+        const status = data.status === "replied" ? "replied" : "open";
+
+        const div = el("div", "chat-item" + (chatId === selectedChatId ? " active" : ""));
+        div.id = "item-" + chatId;
+        div.appendChild(el("div", "who", data.email || chatId));
+        div.appendChild(el("div", "last-msg", data.lastMessage || "No messages"));
+        div.appendChild(el("div", "status-box " + status, status));
+        div.onclick = () => selectChat(chatId, data.email || chatId);
+        chatList.appendChild(div);
+      });
+    }, (error) => {
+      alert("Could not load support chats: " + error.code +
+            "\n\nIs this account the admin listed in the Firestore rules?");
+    });
+  }
+
+  // ── One conversation ─────────────────────────────────────────────────
+  window.selectChat = function(chatId, email) {
+    selectedChatId = chatId;
+    document.getElementById("chat-header").textContent = "💬 " + email;
+    document.getElementById("no-chat").style.display = "none";
+    document.getElementById("messages").style.display = "flex";
+    document.getElementById("input-area").style.display = "flex";
+
+    document.querySelectorAll(".chat-item").forEach(e => e.classList.remove("active"));
+    const activeEl = document.getElementById("item-" + chatId);
+    if (activeEl) activeEl.classList.add("active");
+
+    if (messagesUnsub) messagesUnsub();
+
+    const q = query(
+      collection(db, "support_chats", chatId, "messages"),
+      orderBy("timestamp", "asc")
+    );
+
+    messagesUnsub = onSnapshot(q, (snapshot) => {
+      const container = document.getElementById("messages");
+      container.replaceChildren();
+
+      snapshot.forEach((msg) => {
+        const data = msg.data();
+        const isAdmin = data.senderId === "admin" || data.sender === "admin";
+        const div = el("div", "msg " + (isAdmin ? "admin" : "user"));
+        div.appendChild(el("div", "sender-label", isAdmin ? "You (Admin)" : (data.email || "User")));
+        div.appendChild(el("div", "bubble", data.text || ""));
+        container.appendChild(div);
+      });
+      container.scrollTop = container.scrollHeight;
+    });
+  };
+
+  window.sendMessage = async function() {
+    const input = document.getElementById("msg-input");
+    const text = input.value.trim();
+    if (!text || !selectedChatId) return;
+
+    input.value = "";
+
+    try {
+      await addDoc(collection(db, "support_chats", selectedChatId, "messages"), {
+        text: text,
+        senderId: "admin",
+        sender: "admin",
+        email: "support@mywalletto.com",
+        timestamp: serverTimestamp()
+      });
+
+      await updateDoc(doc(db, "support_chats", selectedChatId), {
+        lastMessage: text,
+        lastUpdated: serverTimestamp(),
+        status: "replied"
+      });
+    } catch (e) {
+      input.value = text;
+      alert("Could not send: " + (e.code || e.message));
+    }
+  };
+
+  document.getElementById("msg-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") window.sendMessage();
+  });
+</script>
+
+</body></html>
